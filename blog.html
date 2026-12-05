@@ -3,40 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog - My Music Blog</title>
-  <link rel="stylesheet" href="css/style.css">
+<title>JahStories - Jah Danielle</title>  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header>
-    <h1>Blog</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="music.html">Music</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+<body class="jahstories-page">  <header>
+<h1>JahStories</h1>   
   </header>
 
-  <main>
-    <section>
-      <h2>Latest Posts</h2>
-      <article>
-        <h3>Post Title 1</h3>
-        <p>Content for your first blog post goes here.</p>
-      </article>
-      <article>
-        <h3>Post Title 2</h3>
-        <p>Content for your second blog post goes here.</p>
-      </article>
-    </section>
-  </main>
+  
+<main>
+
+  <section class="book-cover">
+    <h2>The Art of Not Looking</h2>
+
+    <video controls playsinline preload="metadata" style="width: 100%; max-width: 450px; display: block; margin: 0 auto;">
+      <source src="videos/lv_0_20261203203623.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </section>
+
+  <section class="audiobook">
+    <h2>Listen to the Audiobook</h2>
+
+    <h3>Chapter One — The Art of Not Looking</h3>
+
+    <audio controls>
+  <source src="Audio/Chapter One - The Art of Not Looking.m4a" type="audio/mp4">
+  Your browser does not support audio playback.
+</audio>
+<section class="book-reading">
+  <h2>Read the Book</h2>
+
+  <div id="flipbook-container">
+    <div id="flipbook"></div>
+  </div>
+
+  <div class="book-controls">
+    <button id="prev-page">Previous</button>
+    <span id="page-number">Page 1</span>
+    <button id="next-page">Next</button>
+  </div>
+
+  <p>
+    <a href="Books/The Art of Not Looking-Chapter_One.pdf" download>
+      Download the Book (PDF)
+    </a>
+  </p>
+</section>
+</main>
+
 
   <footer>
     <p>&copy; 2026 My Music Blog</p>
   </footer>
-  <script src="js/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+ 
+<script>
+  async function createJahStoriesFlipbook() {
+    const flipbookElement = document.getElementById("flipbook");
+    const pageNumber = document.getElementById("page-number");
+
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      const pdf = await pdfjsLib.getDocument(
+        "Books/The Art of Not Looking-Chapter_One.pdf"
+      ).promise;
+
+      const pages = [];
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const pdfPage = await pdf.getPage(pageNum);
+        const originalViewport = pdfPage.getViewport({ scale: 1 });
+
+const scale = 3;
+        const viewport = pdfPage.getViewport({ scale });
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await pdfPage.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+        const page = document.createElement("div");
+        page.className = "page";
+        page.appendChild(canvas);
+
+        flipbookElement.appendChild(page);
+        pages.push(page);
+      }
+
+      const flipbook = new St.PageFlip(flipbookElement, {
+        width: 600,
+        height: 800,
+        size: "stretch",
+        minWidth: 280,
+        maxWidth: 600,
+        minHeight: 373,
+        maxHeight: 800,
+        usePortrait: true,
+        showCover: false,
+        flippingTime: 700,
+        mobileScrollSupport: false
+      });
+
+      flipbook.loadFromHTML(pages);
+
+      pageNumber.textContent = "Page 1 of " + pdf.numPages;
+
+      flipbook.on("flip", function(event) {
+        pageNumber.textContent =
+          "Page " + (event.data + 1) + " of " + pdf.numPages;
+      });
+
+      document.getElementById("prev-page").onclick = function() {
+        flipbook.flipPrev("bottom");
+      };
+
+      document.getElementById("next-page").onclick = function() {
+        flipbook.flipNext("bottom");
+      };
+
+    } catch (error) {
+  console.error("JahStories flipbook error:", error);
+  flipbookElement.textContent =
+    "Loading error: " + error.message;
+}
+  }
+
+  createJahStoriesFlipbook();
+</script>
+ 
+<script src="js/script.js"></script>
 </body>
 </html>
