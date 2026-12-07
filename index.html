@@ -6,24 +6,6 @@
   <title>Home - My Music Blog</title>
 
   <style>
-    #sound-btn {
-  position: relative;
-  margin-top: 8px;
-      background: transparent;
-      border: none;
-      color: #c00000;
-      font-family: cursive;
-      font-size: 25px;
-      font-style: italic;
-      cursor: pointer;
-      letter-spacing: 1px;
-      text-shadow: 0 0 8px rgba(0,0,0,0.7);
-    }
-
-    #sound-btn:hover {
-      color: #ff3333;
-    }
-
     body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -33,6 +15,8 @@
     }
 
     header {
+      position: relative;
+      z-index: 2;
       text-align: center;
       padding: 20px;
       background: rgba(0, 0, 0, 0.4);
@@ -46,7 +30,9 @@
       justify-content: center;
       gap: 15px;
     }
-    nav a {      color: white;
+
+    nav a {
+      color: white;
       text-decoration: none;
       font-weight: bold;
     }
@@ -57,103 +43,150 @@
 
     main {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 60px;
+      min-height: calc(100vh - 112px);
     }
 
-    .name-heading {
-      font-size: 48px;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
-    }
-
+    /* Lightweight still image: the large homepage video is no longer
+       downloaded automatically when someone visits the site. */
     .background-image {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  background: none;
-  border-radius: 0;
-  opacity: 1;
-  z-index: -1;
-  overflow: hidden;
-}
-.background-image video {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  z-index: -1;
-}
-  
-
-    /* TEXT AT BOTTOM OF IMAGE */
-    .welcome-text {
-      position: absolute;
-      bottom: 15px;
+      position: fixed;
+      inset: 0;
       width: 100%;
-      text-align: center;
-      font-size: 22px;
-      text-shadow: 1px 1px 8px rgba(0,0,0,0.9);
+      height: 100vh;
+      background-color: #111;
+      background-image: url("images/homepage-video-poster.jpg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      z-index: 0;
     }
 
-    #music-btn {
-      margin-top: 30px;
-      padding: 10px 20px;
-      font-size: 16px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      background: rgba(255,255,255,0.1);
+    #watch-video-btn {
+      position: fixed;
+      z-index: 1;
+      left: 50%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      padding: 13px 22px;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 30px;
+      background: rgba(0,0,0,0.72);
       color: white;
+      font-family: cursive;
+      font-size: 20px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-shadow: 0 0 8px rgba(0,0,0,0.7);
     }
 
-    #music-btn:hover {
-      background: rgba(255,255,255,0.25);
+    #watch-video-btn:hover {
+      background: rgba(90,0,0,0.88);
+      border-color: white;
     }
 
-    audio {
+    #youtube-player {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
       display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 12px 12px;
+      box-sizing: border-box;
+      background: rgba(0,0,0,0.96);
+    }
+
+    #youtube-player.open {
+      display: flex;
+    }
+
+    .youtube-frame {
+      width: min(100vw, 56.25vh);
+      height: min(177.78vw, 100vh);
+      aspect-ratio: 9 / 16;
+      border: 0;
+      background: #000;
+    }
+
+    #close-video-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      padding: 9px 14px;
+      border: 1px solid white;
+      border-radius: 20px;
+      background: #222;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 16px 10px; }
+      header h1 { margin: 8px 0; }
+      #watch-video-btn { top: 60%; font-size: 18px; }
     }
   </style>
 </head>
 
 <body>
-
   <header>
     <h1>Jah Danielle</h1>
-    <button id="sound-btn">ENTER WITH SOUND</button>
     <nav>
-  <ul>
-    <li><a href="blog.html">JahStories</a></li>
-    <li><a href="music.html">Music</a></li>
-  </ul>
-</nav>
+      <ul>
+        <li><a href="blog.html">JahStories</a></li>
+        <li><a href="music.html">Music</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main>
-
-   <div class="background-image">
-  <video autoplay muted loop playsinline>
-    <source src="videos/lv_0_20261204162106.mp4" type="video/mp4">
-  </video>
-</div>
+    <div class="background-image" aria-hidden="true"></div>
+    <button id="watch-video-btn" type="button">WATCH THE VIDEO</button>
   </main>
 
+  <!-- YouTube is not requested from the browser until the visitor presses Play. -->
+  <section id="youtube-player" aria-label="Jah Danielle video" aria-hidden="true">
+    <button id="close-video-btn" type="button" aria-label="Close video">Close ✕</button>
+    <iframe
+      id="youtube-iframe"
+      class="youtube-frame"
+      title="Jah Danielle YouTube video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </section>
+
   <script>
-  const video = document.querySelector(".background-image video");
-  const soundButton = document.getElementById("sound-btn");
+    const watchButton = document.getElementById("watch-video-btn");
+    const player = document.getElementById("youtube-player");
+    const youtubeFrame = document.getElementById("youtube-iframe");
+    const closeButton = document.getElementById("close-video-btn");
+    const youtubeEmbedUrl = "https://www.youtube-nocookie.com/embed/WKKoJoCMY1Q?autoplay=1&playsinline=1&rel=0";
 
-  soundButton.addEventListener("click", function() {
-    video.muted = false;
-    video.play();
-    soundButton.style.display = "none";
-  });
-</script>
+    function openVideo() {
+      youtubeFrame.src = youtubeEmbedUrl;
+      player.classList.add("open");
+      player.setAttribute("aria-hidden", "false");
+      closeButton.focus();
+    }
 
+    function closeVideo() {
+      player.classList.remove("open");
+      player.setAttribute("aria-hidden", "true");
+      youtubeFrame.src = "";
+      watchButton.focus();
+    }
+
+    watchButton.addEventListener("click", openVideo);
+    closeButton.addEventListener("click", closeVideo);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && player.classList.contains("open")) {
+        closeVideo();
+      }
+    });
+  </script>
 </body>
 </html>
