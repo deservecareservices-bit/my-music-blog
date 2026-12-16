@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,8 +47,7 @@
       min-height: calc(100vh - 112px);
     }
 
-    /* Lightweight still image: the large homepage video is no longer
-       downloaded automatically when someone visits the site. */
+    /* Lightweight still image conserves Render bandwidth. */
     .background-image {
       position: fixed;
       inset: 0;
@@ -100,12 +100,51 @@
       display: flex;
     }
 
-    .youtube-frame {
+    /* Keeps the gold banner attached to the video. */
+    .youtube-video-wrap {
+      position: relative;
       width: min(100vw, 56.25vh);
       height: min(177.78vw, 100vh);
+      flex-shrink: 0;
+    }
+
+    .youtube-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
       aspect-ratio: 9 / 16;
       border: 0;
       background: #000;
+    }
+
+    /* Champagne-gold overlay over the right-side controls. */
+    .youtube-gold-banner {
+      position: absolute;
+      right: 0;
+      top: 38%;
+      width: 54px;
+      height: 190px;
+      z-index: 2;
+      box-sizing: border-box;
+      background: linear-gradient(
+        135deg,
+        #E6D2A0,
+        #C5A15B,
+        #A9823E
+      );
+      border: 1px solid #F2E2BD;
+      border-radius: 8px 0 0 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #35230C;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      writing-mode: vertical-rl;
+      pointer-events: auto;
     }
 
     #close-video-btn {
@@ -119,12 +158,27 @@
       color: white;
       font-size: 15px;
       cursor: pointer;
+      z-index: 5;
     }
 
     @media (max-width: 600px) {
-      header { padding: 16px 10px; }
-      header h1 { margin: 8px 0; }
-      #watch-video-btn { top: 60%; font-size: 18px; }
+      header {
+        padding: 16px 10px;
+      }
+
+      header h1 {
+        margin: 8px 0;
+      }
+
+      #watch-video-btn {
+        top: 60%;
+        font-size: 18px;
+      }
+
+      .youtube-gold-banner {
+        width: 48px;
+        height: 170px;
+      }
     }
   </style>
 </head>
@@ -142,20 +196,43 @@
 
   <main>
     <div class="background-image" aria-hidden="true"></div>
-    <button id="watch-video-btn" type="button">WATCH THE VIDEO</button>
+
+    <button id="watch-video-btn" type="button">
+      ENTER WITH SOUND
+    </button>
   </main>
 
-  <!-- YouTube is not requested from the browser until the visitor presses Play. -->
-  <section id="youtube-player" aria-label="Jah Danielle video" aria-hidden="true">
-    <button id="close-video-btn" type="button" aria-label="Close video">Close ✕</button>
-    <iframe
-      id="youtube-iframe"
-      class="youtube-frame"
-      title="Jah Danielle YouTube video"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+  <!-- YouTube loads only after the visitor clicks the button. -->
+  <section
+    id="youtube-player"
+    aria-label="Jah Danielle video"
+    aria-hidden="true">
+
+    <button
+      id="close-video-btn"
+      type="button"
+      aria-label="Close video">
+      Close ✕
+    </button>
+
+    <div class="youtube-video-wrap">
+
+      <iframe
+        id="youtube-iframe"
+        class="youtube-frame"
+        title="Jah Danielle YouTube video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+
+      <div
+        class="youtube-gold-banner"
+        aria-hidden="true">
+        JAH DANIELLE
+      </div>
+
+    </div>
   </section>
 
   <script>
@@ -163,7 +240,9 @@
     const player = document.getElementById("youtube-player");
     const youtubeFrame = document.getElementById("youtube-iframe");
     const closeButton = document.getElementById("close-video-btn");
-    const youtubeEmbedUrl = "https://www.youtube-nocookie.com/embed/LH0nrFs-w54?autoplay=1&playsinline=1&rel=0";
+
+    const youtubeEmbedUrl =
+      "https://www.youtube-nocookie.com/embed/LH0nrFs-w54?autoplay=1&playsinline=1&rel=0";
 
     function openVideo() {
       youtubeFrame.src = youtubeEmbedUrl;
@@ -182,8 +261,11 @@
     watchButton.addEventListener("click", openVideo);
     closeButton.addEventListener("click", closeVideo);
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && player.classList.contains("open")) {
+    document.addEventListener("keydown", function(event) {
+      if (
+        event.key === "Escape" &&
+        player.classList.contains("open")
+      ) {
         closeVideo();
       }
     });
