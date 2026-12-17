@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,7 +60,8 @@
       margin-bottom: 5px;
     }
 
-    .merchandise-form input {
+    .merchandise-form input,
+    .merchandise-form select {
       width: 100%;
       padding: 12px;
       box-sizing: border-box;
@@ -188,61 +188,132 @@
       </p>
 
       <form class="merchandise-form" id="rug-checkout-form">
-
         <div>
-          <label for="customer-email">Email address</label>
-          <input id="customer-email" type="email" required>
-        </div>
-
-        <div>
-          <label for="first-name">First name</label>
-          <input id="first-name" type="text" required>
-        </div>
-
-        <div>
-          <label for="last-name">Last name</label>
-          <input id="last-name" type="text" required>
-        </div>
-
-        <div>
-          <label for="address1">Street address</label>
-          <input id="address1" type="text" required>
-        </div>
-
-        <div>
-          <label for="address2">Apartment, suite, etc. (optional)</label>
-          <input id="address2" type="text">
-        </div>
-
-        <div>
-          <label for="city">City</label>
-          <input id="city" type="text" required>
-        </div>
-
-        <div>
-          <label for="region">State / Province / Region</label>
-          <input id="region" type="text">
-        </div>
-
-        <div>
-          <label for="zip">Postal / ZIP code</label>
-          <input id="zip" type="text" required>
-        </div>
-
-        <div>
-          <label for="country">Country code (2 letters, e.g. US)</label>
-          <input id="country" type="text" maxlength="2"
-            pattern="[A-Za-z]{2}" required>
-        </div>
-
-        <div>
-          <label for="phone">Phone number (optional)</label>
-          <input id="phone" type="tel">
+          <label for="country">Shipping destination</label>
+          <select id="country" required>
+            <option value="">Choose your country</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="FR">France</option>
+        <option value="DE">Germany</option>
+        <option value="ES">Spain</option>
+        <option value="IT">Italy</option>
+        <option value="NL">Netherlands</option>
+        <option value="BE">Belgium</option>
+        <option value="AT">Austria</option>
+        <option value="DK">Denmark</option>
+        <option value="SE">Sweden</option>
+        <option value="IE">Ireland</option>
+        <option value="PT">Portugal</option>
+        <option value="PL">Poland</option>
+        <option value="GR">Greece</option>
+        <option value="FI">Finland</option>
+        <option value="CZ">Czechia</option>
+        <option value="HU">Hungary</option>
+        <option value="RO">Romania</option>
+        <option value="BG">Bulgaria</option>
+        <option value="HR">Croatia</option>
+        <option value="SI">Slovenia</option>
+        <option value="LT">Lithuania</option>
+        <option value="LV">Latvia</option>
+        <option value="EE">Estonia</option>
+        <option value="SK">Slovakia</option>
+        <option value="MT">Malta</option>
+        <option value="CY">Cyprus</option>
+        <option value="GB">United Kingdom</option>
+        <option value="NO">Norway</option>
+        <option value="CH">Switzerland</option>
+        <option value="RS">Serbia</option>
+        <option value="IS">Iceland</option>
+        <option value="LU">Luxembourg</option>
+        <option value="AL">Albania</option>
+        <option value="BA">Bosnia and Herzegovina</option>
+        <option value="ME">Montenegro</option>
+        <option value="MK">North Macedonia</option>
+        <option value="MD">Moldova, Republic of</option>
+        <option value="BS">Bahamas</option>
+        <option value="KY">Cayman Islands</option>
+        <option value="DM">Dominica</option>
+        <option value="DO">Dominican Republic</option>
+        <option value="GD">Grenada</option>
+        <option value="BB">Barbados</option>
+        <option value="AG">Antigua and Barbuda</option>
+        <option value="JM">Jamaica</option>
+        <option value="HT">Haiti</option>
+        <option value="LC">Saint Lucia</option>
+        <option value="VC">Saint Vincent and the Grenadines</option>
+        <option value="TT">Trinidad and Tobago</option>
+        <option value="KN">Saint Kitts and Nevis</option>
+        <option value="PR">Puerto Rico</option>
+        <option value="TC">Turks and Caicos Islands</option>
+        <option value="AW">Aruba</option>
+        <option value="SX">Sint Maarten (Dutch part)</option>
+        <option value="AI">Anguilla</option>
+        <option value="VG">Virgin Islands, British</option>
+        <option value="MS">Montserrat</option>
+        <option value="GP">Guadeloupe</option>
+        <option value="MQ">Martinique</option>
+        <option value="MX">Mexico</option>
+        <option value="BZ">Belize</option>
+        <option value="CR">Costa Rica</option>
+        <option value="SV">El Salvador</option>
+        <option value="GT">Guatemala</option>
+        <option value="HN">Honduras</option>
+        <option value="NI">Nicaragua</option>
+        <option value="PA">Panama</option>
+        <option value="AR">Argentina</option>
+        <option value="BR">Brazil</option>
+        <option value="CL">Chile</option>
+        <option value="CO">Colombia</option>
+        <option value="EC">Ecuador</option>
+        <option value="UY">Uruguay</option>
+        <option value="PY">Paraguay</option>
+        <option value="PE">Peru</option>
+        <option value="VE">Venezuela, Bolivarian Republic of</option>
+        <option value="BO">Bolivia, Plurinational State of</option>
+        <option value="AU">Australia</option>
+        <option value="NZ">New Zealand</option>
+        <option value="JP">Japan</option>
+        <option value="KR">Korea, Republic of</option>
+        <option value="SG">Singapore</option>
+        <option value="HK">Hong Kong</option>
+        <option value="TW">Taiwan, Province of China</option>
+        <option value="MY">Malaysia</option>
+        <option value="TH">Thailand</option>
+        <option value="PH">Philippines</option>
+        <option value="AE">United Arab Emirates</option>
+        <option value="SA">Saudi Arabia</option>
+        <option value="QA">Qatar</option>
+        <option value="KW">Kuwait</option>
+        <option value="BH">Bahrain</option>
+        <option value="OM">Oman</option>
+        <option value="IL">Israel</option>
+        <option value="JO">Jordan</option>
+        <option value="LB">Lebanon</option>
+        <option value="TR">Türkiye</option>
+        <option value="ZA">South Africa</option>
+        <option value="MA">Morocco</option>
+        <option value="EG">Egypt</option>
+        <option value="GH">Ghana</option>
+        <option value="NG">Nigeria</option>
+        <option value="KE">Kenya</option>
+        <option value="TN">Tunisia</option>
+        <option value="DZ">Algeria</option>
+        <option value="SN">Senegal</option>
+        <option value="CI">Côte d'Ivoire</option>
+        <option value="GA">Gabon</option>
+        <option value="CD">Congo, The Democratic Republic of the</option>
+        <option value="ZW">Zimbabwe</option>
+        <option value="GM">Gambia</option>
+        <option value="MU">Mauritius</option>
+        <option value="ZM">Zambia</option>
+        <option value="CG">Congo</option>
+          </select>
         </div>
 
         <p class="shipping-note">
-          Your shipping cost will be calculated before payment.
-          You'll be redirected to secure Stripe checkout.
+          Your shipping cost will be shown before payment. Stripe securely collects your email,
+          full shipping address, phone number, and payment details at checkout.
         </p>
 
         <button type="submit" id="rug-purchase-button">
@@ -250,7 +321,6 @@
         </button>
 
         <p class="checkout-message" id="checkout-message" aria-live="polite"></p>
-
       </form>
     </section>
 
@@ -350,24 +420,16 @@
 
       const button = document.getElementById("rug-purchase-button");
       const message = document.getElementById("checkout-message");
+      const country = document.getElementById("country").value;
+
+      if (!country) {
+        message.textContent = "Please choose your shipping country.";
+        return;
+      }
 
       button.disabled = true;
       button.textContent = "Preparing secure checkout...";
       message.textContent = "";
-
-      const address = {
-        first_name: document.getElementById("first-name").value.trim(),
-        last_name: document.getElementById("last-name").value.trim(),
-        address1: document.getElementById("address1").value.trim(),
-        address2: document.getElementById("address2").value.trim(),
-        city: document.getElementById("city").value.trim(),
-        region: document.getElementById("region").value.trim(),
-        zip: document.getElementById("zip").value.trim(),
-        country: document.getElementById("country").value.trim().toUpperCase(),
-        phone: document.getElementById("phone").value.trim()
-      };
-
-      const email = document.getElementById("customer-email").value.trim();
 
       try {
         const response = await fetch(
@@ -377,10 +439,7 @@
             headers: {
               "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-              address: address,
-              email: email
-            })
+            body: JSON.stringify({ country: country })
           }
         );
 
