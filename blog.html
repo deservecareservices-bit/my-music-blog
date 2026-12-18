@@ -117,39 +117,39 @@
   </header>
 
   <main>
-
     <section class="book-cover">
-      <h2>The Art of Not Looking</h2>
+    <h1>Passion, Power, Prosperity</h1>
 
-      <video controls playsinline preload="metadata"
-        style="width: 100%; max-width: 450px; display: block; margin: 0 auto;">
-        <source src="videos/lv_0_20261203203623.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
-    </section>
+    <video controls playsinline preload="metadata"
+      style="width: 100%; max-width: 450px; display: block; margin: 0 auto;">
+      <source src="videos/lv_0_20261203203623.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+  </section>
 
+    <!-- CHAPTER ONE -->
+  <section class="chapter">
     <section class="audiobook">
-      <h2>Listen to the Audiobook</h2>
+      <h2>Chapter One — The Art of Not Looking</h2>
 
-      <h3>Chapter One — The Art of Not Looking</h3>
-
-      <audio controls>
+      <h3>Listen to the Audiobook</h3>
+      <audio controls preload="metadata">
         <source src="Audio/Chapter One - The Art of Not Looking.m4a" type="audio/mp4">
         Your browser does not support audio playback.
       </audio>
     </section>
 
     <section class="book-reading">
-      <h2>Read the Book</h2>
+      <h3>Read Chapter One</h3>
 
-      <div id="flipbook-container">
-        <div id="flipbook"></div>
+      <div id="flipbook-container-one">
+        <div id="flipbook-one"></div>
       </div>
 
       <div class="book-controls">
-        <button id="prev-page">Previous</button>
-        <span id="page-number">Page 1</span>
-        <button id="next-page">Next</button>
+        <button id="prev-page-one">Previous</button>
+        <span id="page-number-one">Page 1</span>
+        <button id="next-page-one">Next</button>
       </div>
 
       <p>
@@ -158,6 +158,53 @@
         </a>
       </p>
     </section>
+  </section>
+
+    <!-- STORY RECAP -->
+  <section class="audiobook">
+    <h2>Previously...</h2>
+    <p>A recap of the story so far.</p>
+
+    <audio controls preload="metadata">
+      <source src="Audio/Previously_in_The_Art_of_Not_Looking.wav" type="audio/wav">
+      Your browser does not support audio playback.
+    </audio>
+  </section>
+
+    <!-- CHAPTER TWO -->
+  <section class="chapter">
+    <h2>Chapter Two — A Different Kind of Opportunity</h2>
+    <p>Read and listen for free.</p>
+
+    <section class="audiobook">
+      <h3>Listen to the Audiobook</h3>
+
+      <audio controls preload="metadata">
+        <source src="Audio/Chapter_2A_Different_Kind_of_Opportunity.m4a" type="audio/mp4">
+        Your browser does not support audio playback.
+      </audio>
+    </section>
+
+    <section class="book-reading">
+      <h3>Read Chapter Two</h3>
+
+      <div id="flipbook-container-two">
+        <div id="flipbook-two"></div>
+      </div>
+
+      <div class="book-controls">
+        <button id="prev-page-two">Previous</button>
+        <span id="page-number-two">Page 1</span>
+        <button id="next-page-two">Next</button>
+      </div>
+
+      <p>
+        <a href="Books/Passion_Power_Prosperity_Chapter_Two (1).pdf" download>
+          Download Chapter Two (PDF)
+        </a>
+      </p>
+    </section>
+  </section>
 
     <!-- FEATURED BOOK MERCHANDISE -->
 
@@ -323,7 +370,6 @@
         <p class="checkout-message" id="checkout-message" aria-live="polite"></p>
       </form>
     </section>
-
   </main>
 
   <footer>
@@ -334,84 +380,97 @@
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 
   <script>
-    async function createJahStoriesFlipbook() {
-      const flipbookElement = document.getElementById("flipbook");
-      const pageNumber = document.getElementById("page-number");
 
-      try {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+async function createJahStoriesFlipbook(pdfUrl, flipbookId, pageNumberId, prevId, nextId) {
+  const flipbookElement = document.getElementById(flipbookId);
+  const pageNumber = document.getElementById(pageNumberId);
 
-        const pdf = await pdfjsLib.getDocument(
-          "Books/The Art of Not Looking-Chapter_One.pdf"
-        ).promise;
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-        const pages = [];
+    const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+    const pages = [];
 
-        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          const pdfPage = await pdf.getPage(pageNum);
-          const viewport = pdfPage.getViewport({ scale: 3 });
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const pdfPage = await pdf.getPage(pageNum);
+      const viewport = pdfPage.getViewport({ scale: 3 });
 
-          const canvas = document.createElement("canvas");
-          const context = canvas.getContext("2d");
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
 
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
 
-          await pdfPage.render({
-            canvasContext: context,
-            viewport: viewport
-          }).promise;
+      await pdfPage.render({
+        canvasContext: context,
+        viewport: viewport
+      }).promise;
 
-          const page = document.createElement("div");
-          page.className = "page";
-          page.appendChild(canvas);
+      const page = document.createElement("div");
+      page.className = "page";
+      page.appendChild(canvas);
 
-          flipbookElement.appendChild(page);
-          pages.push(page);
-        }
-
-        const flipbook = new St.PageFlip(flipbookElement, {
-          width: 600,
-          height: 800,
-          size: "stretch",
-          minWidth: 280,
-          maxWidth: 600,
-          minHeight: 373,
-          maxHeight: 800,
-          usePortrait: true,
-          showCover: false,
-          flippingTime: 700,
-          mobileScrollSupport: false
-        });
-
-        flipbook.loadFromHTML(pages);
-
-        pageNumber.textContent = "Page 1 of " + pdf.numPages;
-
-        flipbook.on("flip", function(event) {
-          pageNumber.textContent =
-            "Page " + (event.data + 1) + " of " + pdf.numPages;
-        });
-
-        document.getElementById("prev-page").onclick = function() {
-          flipbook.flipPrev("bottom");
-        };
-
-        document.getElementById("next-page").onclick = function() {
-          flipbook.flipNext("bottom");
-        };
-
-      } catch (error) {
-        console.error("JahStories flipbook error:", error);
-        flipbookElement.textContent =
-          "Loading error: " + error.message;
-      }
+      flipbookElement.appendChild(page);
+      pages.push(page);
     }
 
-    createJahStoriesFlipbook();
+    const flipbook = new St.PageFlip(flipbookElement, {
+      width: 600,
+      height: 800,
+      size: "stretch",
+      minWidth: 280,
+      maxWidth: 600,
+      minHeight: 373,
+      maxHeight: 800,
+      usePortrait: true,
+      showCover: false,
+      flippingTime: 700,
+      mobileScrollSupport: false
+    });
 
-    // RUG CHECKOUT
+    flipbook.loadFromHTML(pages);
+
+    pageNumber.textContent = "Page 1 of " + pdf.numPages;
+
+    flipbook.on("flip", function(event) {
+      pageNumber.textContent =
+        "Page " + (event.data + 1) + " of " + pdf.numPages;
+    });
+
+    document.getElementById(prevId).onclick = function() {
+      flipbook.flipPrev("bottom");
+    };
+
+    document.getElementById(nextId).onclick = function() {
+      flipbook.flipNext("bottom");
+    };
+
+  } catch (error) {
+    console.error("JahStories flipbook error:", error);
+    flipbookElement.textContent =
+      "Unable to load this chapter: " + error.message;
+  }
+}
+
+createJahStoriesFlipbook(
+  "Books/The Art of Not Looking-Chapter_One.pdf",
+  "flipbook-one",
+  "page-number-one",
+  "prev-page-one",
+  "next-page-one"
+);
+
+createJahStoriesFlipbook(
+  "Books/Passion_Power_Prosperity_Chapter_Two (1).pdf",
+  "flipbook-two",
+  "page-number-two",
+  "prev-page-two",
+  "next-page-two"
+);
+
+
+// RUG CHECKOUT
 
     const checkoutForm = document.getElementById("rug-checkout-form");
 
@@ -465,6 +524,5 @@
   </script>
 
   <script src="js/script.js"></script>
-
 </body>
 </html>
