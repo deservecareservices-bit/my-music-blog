@@ -1,274 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home - Jah Danielle</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>JAH DANIELLE | A New Experience Is Coming</title>
+<style>
+* { box-sizing: border-box; }
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #111;
-      color: white;
-      min-height: 100vh;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+  color: #ffffff;
+  font-family: Georgia, serif;
+  text-align: center;
+  padding: 30px;
+}
 
-    header {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 20px;
-      background: rgba(0, 0, 0, 0.4);
-    }
+main {
+  width: 100%;
+  max-width: 700px;
+}
 
-    nav ul {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0;
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-    }
+.brand {
+  color: #d5b46a;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: 0.18em;
+  margin-bottom: 35px;
+  font-weight: normal;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
+.line {
+  width: 100px;
+  height: 1px;
+  background: #9d7c43;
+  margin: 0 auto 40px;
+}
 
-    nav a:hover {
-      color: gold;
-    }
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: normal;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
 
-    main {
-      position: relative;
-      min-height: calc(100vh - 112px);
-    }
+.message {
+  color: #c6c1b8;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 35px;
+}
 
-    /* Lightweight still image conserves Render bandwidth. */
-    .background-image {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      background-color: #111;
-      background-image: url("images/homepage-video-poster.jpg");
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: contain;
-      z-index: 0;
-    }
-
-    #watch-video-btn {
-      position: fixed;
-      z-index: 1;
-      left: 50%;
-      top: 58%;
-      transform: translate(-50%, -50%);
-      padding: 13px 22px;
-      border: 1px solid rgba(255,255,255,0.65);
-      border-radius: 30px;
-      background: rgba(0,0,0,0.72);
-      color: white;
-      font-family: cursive;
-      font-size: 20px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      text-shadow: 0 0 8px rgba(0,0,0,0.7);
-    }
-
-    #watch-video-btn:hover {
-      background: rgba(90,0,0,0.88);
-      border-color: white;
-    }
-
-    #youtube-player {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 12px 12px;
-      box-sizing: border-box;
-      background: rgba(0,0,0,0.96);
-    }
-
-    #youtube-player.open {
-      display: flex;
-    }
-
-    /* Keeps the gold banner attached to the video. */
-    .youtube-video-wrap {
-      position: relative;
-      width: min(100vw, 56.25vh);
-      height: min(177.78vw, 100vh);
-      flex-shrink: 0;
-    }
-
-    .youtube-frame {
-      display: block;
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 9 / 16;
-      border: 0;
-      background: #000;
-    }
-
-    /* Champagne-gold overlay over the right-side controls. */
-    .youtube-gold-banner {
-      position: absolute;
-      right: 0;
-      top: 38%;
-      width: 54px;
-      height: 260px;
-      z-index: 2;
-      box-sizing: border-box;
-      background: linear-gradient(
-        135deg,
-        #E6D2A0,
-        #C5A15B,
-        #A9823E
-      );
-      border: 1px solid #F2E2BD;
-      border-radius: 8px 0 0 8px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #35230C;
-      font-family: Georgia, serif;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      writing-mode: vertical-rl;
-      pointer-events: auto;
-    }
-
-    #close-video-btn {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      padding: 9px 14px;
-      border: 1px solid white;
-      border-radius: 20px;
-      background: #222;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-      z-index: 5;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 16px 10px;
-      }
-
-      header h1 {
-        margin: 8px 0;
-      }
-
-      #watch-video-btn {
-        top: 60%;
-        font-size: 18px;
-      }
-
-      .youtube-gold-banner {
-        width: 48px;
-        height: 240px;
-      }
-    }
-  </style>
+.footer {
+  color: #d5b46a;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+}
+</style>
 </head>
-
 <body>
-  <header>
-    <h1>Jah Danielle</h1>
-    <nav>
-      <ul>
-        <li><a href="blog.html">JahStories</a></li>
-        <li><a href="music.html">Music</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <div class="background-image" aria-hidden="true"></div>
-
-    <button id="watch-video-btn" type="button">
-      ENTER WITH SOUND
-    </button>
-  </main>
-
-  <!-- YouTube loads only after the visitor clicks the button. -->
-  <section
-    id="youtube-player"
-    aria-label="Jah Danielle video"
-    aria-hidden="true">
-
-    <button
-      id="close-video-btn"
-      type="button"
-      aria-label="Close video">
-      Close ✕
-    </button>
-
-    <div class="youtube-video-wrap">
-
-      <iframe
-        id="youtube-iframe"
-        class="youtube-frame"
-        title="Jah Danielle YouTube video"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin">
-      </iframe>
-
-      <div
-        class="youtube-gold-banner"
-        aria-hidden="true">
-        JAH DANIELLE
-      </div>
-
-    </div>
-  </section>
-
-  <script>
-    const watchButton = document.getElementById("watch-video-btn");
-    const player = document.getElementById("youtube-player");
-    const youtubeFrame = document.getElementById("youtube-iframe");
-    const closeButton = document.getElementById("close-video-btn");
-
-    const youtubeEmbedUrl =
-      "https://www.youtube-nocookie.com/embed/LH0nrFs-w54?autoplay=1&playsinline=1&rel=0";
-
-    function openVideo() {
-      youtubeFrame.src = youtubeEmbedUrl;
-      player.classList.add("open");
-      player.setAttribute("aria-hidden", "false");
-      closeButton.focus();
-    }
-
-    function closeVideo() {
-      player.classList.remove("open");
-      player.setAttribute("aria-hidden", "true");
-      youtubeFrame.src = "";
-      watchButton.focus();
-    }
-
-    watchButton.addEventListener("click", openVideo);
-    closeButton.addEventListener("click", closeVideo);
-
-    document.addEventListener("keydown", function(event) {
-      if (
-        event.key === "Escape" &&
-        player.classList.contains("open")
-      ) {
-        closeVideo();
-      }
-    });
-  </script>
+<main>
+  <div class="brand">JAH DANIELLE</div>
+  <div class="line"></div>
+  <h1>A New Experience Is Coming.</h1>
+  <p class="message">
+    We're making a few changes behind the scenes.
+    Please check back soon.
+  </p>
+  <div class="footer">MUSIC · STORIES · CREATIVITY</div>
+</main>
 </body>
 </html>
