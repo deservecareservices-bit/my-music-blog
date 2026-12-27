@@ -42,7 +42,7 @@ main {
 }
 
 h1 {
-  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
   font-weight: normal;
   line-height: 1.3;
   margin-bottom: 25px;
@@ -63,6 +63,44 @@ h1 {
   margin: 0 auto 35px;
   aspect-ratio: 9 / 16;
   background: #111;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #111;
+  cursor: pointer;
+  position: relative;
+}
+
+.video-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border: 1px solid #d5b46a;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  color: #d5b46a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  padding-left: 4px;
 }
 
 .video-container iframe {
@@ -84,22 +122,34 @@ h1 {
   <div class="brand">JAH DANIELLE</div>
   <div class="line"></div>
   <h1>A New Experience Is Coming.</h1>
-  <p class="message">
-    We're making a few changes behind the scenes.
-    Please check back soon.
-  </p>
 
-  <div class="video-container">
-    <iframe
-      src="https://www.youtube.com/embed/DbF2w9-hM8I"
-      title="JAH DANIELLE"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
+
+<div class="video-container" id="video-container">
+  <button class="video-preview" type="button" aria-label="Play JAH DANIELLE video">
+    <img
+      src="https://img.youtube.com/vi/DbF2w9-hM8I/maxresdefault.jpg"
+      alt="JAH DANIELLE video preview">
+    <span class="play-icon" aria-hidden="true">▶</span>
+  </button>
+</div>
 
   <div class="footer">MUSIC · STORIES · CREATIVITY</div>
 </main>
+
+<script>
+document.querySelector('.video-preview').addEventListener('click', function () {
+  const container = document.getElementById('video-container');
+
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube.com/embed/DbF2w9-hM8I?autoplay=1';
+  iframe.title = 'JAH DANIELLE';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  iframe.allowFullscreen = true;
+
+  container.replaceChildren(iframe);
+});
+</script>
+
 </body>
 </html>
