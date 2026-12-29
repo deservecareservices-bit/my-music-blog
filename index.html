@@ -19,21 +19,27 @@ body {
   color: #ffffff;
   font-family: Georgia, serif;
   text-align: center;
-  padding: 40px 20px;
+  padding: 40px 0;
 }
 
 main {
   width: 100%;
-  max-width: 700px;
   margin-block: auto;
 }
 
+main > :is(.brand, .video-container) {
+  width: calc(100% - 40px);
+  margin-inline: auto;
+}
+
 .brand {
-  color: #d5b46a;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  letter-spacing: 0.18em;
-  margin-bottom: 35px;
-  font-weight: normal;
+  margin-block: 0 35px;
+  line-height: 0;
+}
+
+.brand svg {
+  width: min(100%, clamp(108px, 14vw, 144px));
+  height: auto;
 }
 
 .line {
@@ -60,13 +66,66 @@ h1 {
 }
 
 .video-container {
-  width: 100%;
   max-width: 315px;
-  margin: 0 auto 35px;
+  margin: 0 auto;
   aspect-ratio: 9 / 16;
   background: #111;
   position: relative;
   overflow: hidden;
+}
+
+.official-ribbon {
+  box-sizing: border-box;
+  width: min(200px, 54vw);
+  margin: 0 max(20px, calc(50% - 157.5px)) 0 auto;
+  padding: 0.55em 1em;
+  background:
+    linear-gradient(180deg, #fff5c580, transparent 32%, transparent 70%, #71421240),
+    linear-gradient(110deg, #b8893e, #f9e5a9 28%, #d5b46a 62%, #efd48f 85%, #ad7e36);
+  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+  box-shadow: inset 0 1px #fff1bd, inset 0 -1px #956b31;
+  color: #261804;
+  text-align: center;
+  font-size: min(14px, 3.65vw);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+
+.video-container:has(> .video-preview) + .official-ribbon {
+  position: relative;
+  margin-top: -15px;
+  pointer-events: none;
+}
+
+.official-ribbon span {
+  display: block;
+  font-size: 1.45em;
+  font-style: italic;
+}
+
+.gold-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 48px);
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 5vw, 2rem);
+  letter-spacing: 0.12em;
+  width: 100%;
+  height: clamp(98px, 11.7vw, 169px);
+  margin: 6px 0 35px;
+  position: relative;
+  isolation: isolate;
+}
+
+.gold-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .video-preview {
@@ -84,7 +143,7 @@ h1 {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .play-icon {
@@ -92,17 +151,29 @@ h1 {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 54px;
-  height: 54px;
-  border: 1px solid #d5b46a;
+  width: clamp(52px, 17vw, 68px);
+  aspect-ratio: 1;
+  border: 1px solid #fff0bb;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.4);
-  color: #d5b46a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  padding-left: 4px;
+  background: linear-gradient(135deg, #bb8c40, #ffebb0 35%, #d5b46a 65%, #ab7e36);
+  box-shadow: 0 3px 14px #0008, inset 0 0 0 3px #70411140;
+  display: grid;
+  place-items: center;
+}
+
+.play-icon::before {
+  content: "";
+  width: 30%;
+  height: 36%;
+  margin-left: 7%;
+  background: #171109;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.video-preview:hover .play-icon,
+.video-preview:focus-visible .play-icon {
+  outline: 2px solid #ffebb0;
+  outline-offset: 4px;
 }
 
 .video-container iframe {
@@ -111,30 +182,26 @@ h1 {
   border: 0;
 }
 
-.footer {
-  color: #d5b46a;
-  font-family: Arial, sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-}
-
-.footer a {
+.gold-banner a {
   color: inherit;
-  text-underline-offset: 5px;
-  padding-block: 10px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  padding-block: 12px;
 }
 
-.footer a:hover, .footer a:focus {
-  color: white;
+.gold-banner a:hover, .gold-banner a:focus-visible {
+  text-decoration-thickness: 2px;
 }
 
-.footer a:focus {
-  outline: 2px solid #d5b46a;
+.gold-banner a:focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
 .advocacy {
   align-self: flex-end;
+  margin-inline: 20px;
   margin-top: 20px;
   text-align: right;
 }
@@ -169,6 +236,7 @@ h1 {
 @media (min-width: 72rem) and (min-height: 25rem) {
   .advocacy {
     position: fixed;
+    margin-inline: 0;
     right: 32px;
     bottom: 16px;
     max-width: calc(50% - 220px);
@@ -178,7 +246,22 @@ h1 {
 </head>
 <body>
 <main>
-  <div class="brand">JAH DANIELLE</div>
+  <h1 class="brand">
+    <svg viewBox="0 0 124 96" role="img" aria-label="Jah">
+      <title>Jah</title>
+      <defs>
+        <linearGradient id="signature-gold" x1="0" y1="0" x2="20%" y2="100%">
+          <stop stop-color="#b98c42"/>
+          <stop offset=".27" stop-color="#ffeab0"/>
+          <stop offset=".48" stop-color="#d5b46a"/>
+          <stop offset=".68" stop-color="#b7873f"/>
+          <stop offset=".83" stop-color="#efd28a"/>
+          <stop offset="1" stop-color="#bf944a"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#signature-gold)" d="M 43.19 53.69L 30.20 61.01Q 25.90 68.29 21.58 74.76Q 17.26 81.23 13.92 85.45Q 10.57 89.67 8.13 91.90Q 5.69 94.12 4.52 94.12Q 2.95 94.12 1.98 93.07Q 1.00 92.02 1.00 90.60Q 1.00 85.33 6.93 77.39Q 12.87 69.46 25.71 60.52Q 31.27 49.83 34.89 41.09Q 38.50 32.35 40.40 26.15Q 42.31 19.95 43.07 16.19Q 43.82 12.43 43.82 11.40Q 43.82 9.30 42.21 9.30Q 40.89 9.30 38.33 10.82Q 35.77 12.33 32.79 15.33Q 29.81 18.34 27.22 22.29Q 24.63 26.20 22.51 31.06Q 20.38 35.91 19.24 40.02Q 18.09 44.12 18.09 46.61Q 18.09 47.24 18.29 49.39Q 18.72 48.71 19.36 47.73Q 19.99 46.75 20.97 45.73Q 21.95 44.70 23.02 44.02Q 23.66 43.53 24.54 43.21Q 25.41 42.90 25.41 43.29Q 25.41 43.58 22.63 46.97Q 19.85 50.37 17.80 53.10Q 16.62 54.66 14.67 56.03Q 12.72 57.40 11.50 57.40Q 10.03 57.40 9.57 56.03Q 9.11 54.66 9.11 51.69Q 9.11 44.51 11.57 35.72Q 14.04 26.93 18.19 20.29Q 21.56 15.02 26.44 10.74Q 31.32 6.47 35.94 4.08Q 40.55 1.69 43.19 1.69Q 46.41 1.69 48.17 3.71Q 49.93 5.74 49.93 9.30Q 49.93 11.06 49.51 13.26Q 49.10 15.46 48.46 17.70Q 47.83 19.95 46.26 24.93Q 44.70 29.91 44.21 31.52Q 42.70 36.55 40.23 41.85Q 37.77 47.14 33.23 55.89L 43.19 50.51ZM 49.00 41.48Q 56.42 34.74 63.40 31.47Q 70.38 28.20 74.19 28.20Q 75.22 28.20 76.10 29.05Q 76.98 29.91 77.49 31.03Q 78.00 32.15 78.00 32.69Q 78.00 33.57 77.32 33.99Q 76.63 34.40 74.93 34.99Q 75.27 35.77 75.80 36.99Q 76.34 38.21 76.63 38.97Q 76.93 39.72 76.93 40.31Q 76.93 41.48 74.56 44.68Q 72.19 47.88 71.24 49.39Q 70.29 50.90 70.29 53.10Q 70.29 56.72 73.61 56.72Q 77.03 56.72 84.30 50.32L 84.30 53.30Q 71.95 67.02 66.62 67.02Q 64.72 67.02 63.92 65.77Q 63.11 64.53 63.11 62.09Q 63.11 58.23 65.89 50.90Q 58.76 58.81 55.30 62.16Q 51.83 65.50 49.58 65.50Q 48.51 65.50 46.90 63.65Q 45.29 61.79 44.04 58.84Q 42.80 55.89 42.80 52.71Q 42.80 50.42 43.24 48.88Q 43.68 47.34 44.95 45.73Q 46.21 44.12 49.00 41.48ZM 72.39 36.11Q 59.69 41.92 54.30 45.97Q 48.90 50.03 48.90 54.32Q 48.90 55.89 49.44 56.89Q 49.97 57.89 50.90 57.89Q 51.44 57.89 52.81 57.20Q 57.93 54.18 62.18 49.32Q 66.43 44.46 72.39 36.11ZM 120.38 50.22L 120.38 53.30Q 116.14 57.64 113.04 60.40Q 109.94 63.16 107.62 64.58Q 105.30 65.99 103.69 65.99Q 99.88 65.99 99.88 61.50Q 99.88 57.89 102.25 53.13Q 104.61 48.37 109.06 41.92Q 106.86 43.14 104.91 44.73Q 102.95 46.31 101.44 48.05Q 99.93 49.78 98.90 51.00Q 95.73 54.57 92.80 58.30Q 89.87 62.04 88.84 63.16Q 87.82 64.28 86.89 64.28Q 83.08 64.28 83.08 54.91Q 83.08 51.83 84.01 48.12Q 84.94 44.41 88.99 38.31Q 97.53 25.51 103.61 17.38Q 109.69 9.25 113.70 5.08Q 117.70 0.90 119.07 1.00Q 120.78 1.15 121.83 1.69Q 122.88 2.22 122.88 2.91Q 122.88 4.13 121.19 6.93Q 119.51 9.74 115.40 15.70Q 110.96 22.00 109.11 24.56Q 107.25 27.13 103.56 31.84Q 99.88 36.55 96.83 40.24Q 93.77 43.92 89.87 48.22L 89.87 54.08Q 96.41 46.80 101.20 42.16Q 105.98 37.53 109.30 35.16Q 112.62 32.79 114.18 32.79Q 115.65 32.79 116.92 34.52Q 118.19 36.26 118.19 37.38Q 118.19 37.87 117.70 38.60Q 114.18 42.80 112.11 45.56Q 110.03 48.32 108.91 50.49Q 107.79 52.66 107.79 54.22Q 107.79 56.52 109.98 56.52Q 112.33 56.52 120.38 50.22Z"/>
+    </svg>
+  </h1>
   <div class="line"></div>
 
 
@@ -186,17 +269,52 @@ h1 {
 <div class="video-container" id="video-container">
   <button class="video-preview" type="button" aria-label="Play JAH DANIELLE video">
     <img
-      src="https://img.youtube.com/vi/DbF2w9-hM8I/maxresdefault.jpg"
+      src="homepage-thumbnail.jpg" width="720" height="1280"
       alt="JAH DANIELLE video preview">
-    <span class="play-icon" aria-hidden="true">▶</span>
+    <span class="play-icon" aria-hidden="true"></span>
   </button>
 </div>
 
-  <div class="footer"><a href="music.html">MUSIC</a> · <a href="blog.html">STORIES</a> · CREATIVITY</div>
+<div class="official-ribbon">The Official Page of <span>Jah Danielle</span></div>
+
+<nav class="gold-banner" aria-label="Main">
+  <svg class="gold-ribbon" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="gold" x2="100%" y2="30%">
+        <stop stop-color="#91672c"/>
+        <stop offset=".13" stop-color="#e2bc69"/>
+        <stop offset=".23" stop-color="#ffebb0"/>
+        <stop offset=".37" stop-color="#c69847"/>
+        <stop offset=".52" stop-color="#e8c67b"/>
+        <stop offset=".64" stop-color="#fae5a5"/>
+        <stop offset=".81" stop-color="#b7893f"/>
+        <stop offset=".94" stop-color="#edce86"/>
+        <stop offset="1" stop-color="#bb8c40"/>
+      </linearGradient>
+      <linearGradient id="satin" x2="0" y2="100%">
+        <stop stop-color="#704111" stop-opacity=".42"/>
+        <stop offset=".23" stop-color="#fff6cd" stop-opacity=".34"/>
+        <stop offset=".55" stop-color="#fff6cd" stop-opacity="0"/>
+        <stop offset="1" stop-color="#633608" stop-opacity=".48"/>
+      </linearGradient>
+      <path id="ribbon" d="M0 12 C185 -16 310 16 500 10 S820 -6 1000 14
+        V88 C815 116 690 84 500 90 S180 106 0 86 Z"/>
+    </defs>
+    <use href="#ribbon" fill="url(#gold)"/>
+    <use href="#ribbon" fill="url(#satin)"/>
+    <path d="M0 13 C185 -15 310 17 500 11 S820 -5 1000 15"
+          fill="none" stroke="#fff1b7" stroke-opacity=".8"/>
+    <path d="M0 84 C180 104 310 94 500 88 S815 114 1000 86"
+          fill="none" stroke="#ffdc88" stroke-opacity=".65"/>
+  </svg>
+  <a href="music.html">MUSIC</a>
+  <span aria-hidden="true">·</span>
+  <a href="blog.html">STORIES</a>
+</nav>
 </main>
 
 <nav class="advocacy">
-  <a href="player-advocacy/">Professional Sports Player Advocacy <span>— Click Here</span></a>
+  <a href="player-advocacy/">Professional Athletes Player Advocacy <span>— Click Here</span></a>
 </nav>
 
 <script>
