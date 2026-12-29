@@ -1,112 +1,59 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jah Danielle - Music</title>
-  <link rel="stylesheet" href="css/style.css">
-
-  <style>
-    .music-page {
-      background: linear-gradient(135deg, #090914, #21152f, #100d1c);
-      color: #f5efff;
-      min-height: 100vh;
-    }
-
-    .music-page h1,
-    .music-page h2,
-    .music-page h3 {
-      color: #d9b8ff;
-    }
-
-    .music-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
-      gap: 40px;
-      align-items: stretch;
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 24px;
-    }
-
-    .music-content {
-      background: rgba(35, 24, 51, 0.85);
-      padding: 30px;
-      border-radius: 18px;
-    }
-
-    .music-photo {
-      width: 100%;
-      height: 100%;
-      min-height: 520px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 18px;
-    }
-
-    .music-page audio {
-      display: block;
-      margin: 12px 0 25px;
-      max-width: 100%;
-      width: 100%;
-    }
-
-    @media (max-width: 700px) {
-      .music-layout {
-        grid-template-columns: 1fr;
-        padding: 16px;
-      }
-
-      .music-photo {
-        min-height: 350px;
-        max-height: 500px;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Music — JAH DANIELLE</title>
+  <link rel="stylesheet" href="css/music.css">
+  <script defer src="js/music.js"></script>
 </head>
-
-<body class="music-page">
-  <header>
-    <h1>Music</h1>
-    <nav>
-      <ul>
-        <li><a href="blog.html">JahStories</a></li>
-        <li><a href="music.html">Music</a></li>
-        <li><a href="player-advocacy/">Player Advocacy</a></li>
-      </ul>
+<body>
+  <a class="skip" href="#listen">Skip to music</a>
+  <header class="wrap">
+    <a class="brand" href="index.html">JAH DANIELLE</a>
+    <nav aria-label="Main">
+      <button hidden aria-expanded="false" aria-controls="links">Menu</button>
+      <div id="links">
+        <a href="index.html">Home</a>
+        <a href="music.html" aria-current="page">Music</a>
+        <a href="blog.html">JahStories</a>
+        <a href="player-advocacy/">Player Advocacy</a>
+      </div>
     </nav>
   </header>
-
-  <main class="music-layout">
-    <section class="music-content">
-      <h2>Listen</h2>
-
-      <h3>Higher</h3>
-      <audio controls preload="none">
-        <source src="Audio/Higher.m4a" type="audio/mp4">
-        Your browser does not support the audio element.
-      </audio>
-
-      <h3>Date Night</h3>
-      <audio controls preload="none">
-        <source src="Audio/Date Night.m4a" type="audio/mp4">
-        Your browser does not support the audio element.
-      </audio>
-
-      <p>Listen on Spotify, iTunes, BandLab, SoundCloud, and YouTube.</p>
+  <main>
+    <div class="hero wrap">
+      <div class="intro">
+        <h1>JAH<br>DANIELLE</h1>
+        <p class="announcement">THE UPCOMING EP <strong>COMING SOON</strong></p>
+        <a class="listen" href="#listen">Explore the archives <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="portrait" src="images/Enchanted Rosewater Muse.png" width="1254" height="1254"
+           alt="Jah Danielle among red roses and glowing butterflies under a full moon. Parental advisory: explicit content.">
+    </div>
+    <section id="listen" tabindex="-1" aria-labelledby="music">
+      <div class="wrap session">
+        <img class="studio" src="images/music-studio-background.jpg" width="1227" height="859"
+             loading="lazy" alt="Jah Danielle at the microphone in a violet-lit recording studio">
+        <div class="tracks">
+          <h2 id="music">From the Archives</h2>
+          <p>Explore previous musical works.</p>
+          <h3 id="higher"><span aria-hidden="true">01</span>Higher</h3>
+          <audio controls preload="none" aria-labelledby="higher" src="Audio/Higher.m4a">
+            <a href="Audio/Higher.m4a">Listen to Higher</a>
+          </audio>
+          <h3 id="date-night"><span aria-hidden="true">02</span>Date Night</h3>
+          <audio controls preload="none" aria-labelledby="date-night" src="Audio/Date Night.m4a">
+            <a href="Audio/Date Night.m4a">Listen to Date Night</a>
+          </audio>
+        </div>
+      </div>
     </section>
-
-    <img
-      class="music-photo"
-      src="images/music-studio-background.jpg"
-      alt="Jah Danielle in the recording studio"
-    >
   </main>
-
-  <footer>
-<p>&copy; 2026 JAH DANIELLE. All rights reserved.</p>  </footer>
-
-  <script src="js/script.js"></script>
+  <footer class="wrap">
+    <small>© 2026 JAH DANIELLE. All rights reserved.</small>
+    <a href="index.html">Home</a>
+  </footer>
 </body>
 </html>
